@@ -1,0 +1,6 @@
+{
+  "name": "QA Bug Tracker",
+  "description": "Sistem Manajemen Laporan Bug untuk QA & Implementator dengan manajemen proyek, pelacakan status, bukti screenshot, log aktivitas otomatis, dan ekspor laporan PDF/Excel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

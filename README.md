@@ -1,11 +1,36 @@
-<div align="center">
+# QA Bug Tracker (Laravel 13 + Blade + Tailwind CSS + MySQL)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Aplikasi **Sistem Manajemen Laporan Bug (QA Bug Tracker)** untuk proyek sidang PKL QA & Implementator dengan desain **Clean White Utility** sesuai `DESIGN.md`.
 
-  <h1>Built with AI Studio</h2>
+## Tech Stack
+- **Backend & Frontend:** Laravel 13 (PHP 8.3+), Blade Templating, Tailwind CSS v4, MySQL
+- **Autentikasi & RBAC:** Session Auth bawaan + Custom `RoleMiddleware` (`admin` & `staff`)
+- **Ekspor Laporan:** `barryvdh/laravel-dompdf` (`^3.1`) dan `maatwebsite/excel` (`^4.0`)
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Cara Menjalankan di Lokal (Laragon / XAMPP / Herd)
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+1. Pastikan **PHP 8.3+**, **Composer**, **MySQL**, dan **Node.js** terpasang.
+2. Instal dependensi PHP & frontend:
+   ```bash
+   composer install
+   npm install
+   ```
+3. Salin `.env.example` menjadi `.env`, buat database MySQL `qa_bug_tracker`, lalu generate key:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+4. Jalankan migrasi, seeder, dan storage link untuk upload screenshot:
+   ```bash
+   php artisan storage:link
+   php artisan migrate:fresh --seed
+   ```
+5. Jalankan server pengembangan:
+   ```bash
+   npm run dev
+   php artisan serve
+   ```
 
-</div>
+## Akun Demo Siap Sidang (Database Seeder)
+- **Admin (Lead QA / PM):** `admin@qa.test` / `password`
+- **Staff (QA Tester / Implementator):** `tester@qa.test` / `password`
